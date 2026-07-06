@@ -89,8 +89,7 @@ Build `docs/loops/context.md` with:
   policy, security baseline (parameterized queries, escaping, authz).
 - **Style samples / 風格樣本 (few-shot):** ~10 real lines per layer —
   hook shape, handler shape, error envelope. Samples beat rule prose.
-- Forbidden list: no dependency upgrades, no reformatting, no "while
-  I'm here" fixes.
+- Forbidden list: no dependency upgrades, reformatting, or drive-by fixes.
 
 Gate check: versions pinned + ≥1 sample per layer + forbidden list
 present. Hygiene: ≤200 lines; first line states purpose. In Claude Code
