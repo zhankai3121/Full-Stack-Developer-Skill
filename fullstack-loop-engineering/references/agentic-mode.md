@@ -24,6 +24,11 @@ every gate decision made after it.
 Never delegate: gate decisions, user-facing choices, final integration,
 Loop 2's design judgment.
 
+Iron rule A6 scopes to WORKER contexts: each delegated task gets a
+fresh subagent booted from artifacts. The commander session itself
+persists across tasks — by design — and stays clean by keeping bulk
+output out, not by restarting.
+
 ## Delegation packet / 交辦三要素
 
 Every delegated Loop 3 task carries all three — missing one → not ready

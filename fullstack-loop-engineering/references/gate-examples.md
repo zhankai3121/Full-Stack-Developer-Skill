@@ -15,6 +15,18 @@ so in one line.
   samples. Generated code WILL drift in style and API version. → stay in
   Loop 1; demand versions + samples.
 
+## Fast path — skipping Loop 2 / 快速通道（跳過架構迴圈的判準）
+
+ALL four boxes must tick: single file; no schema / API-shape /
+state-shape change; no new dependency; trivially reversible. Then go
+straight to Loop 3 with a one-line acceptance criterion. Any box
+unticked → full Loop 2 (delta spec).
+- 正 PASS: fix a button label + its i18n key — one file, no contract
+  change, reversible. → fast path.
+- 反 FAIL: "just add one field to the register payload" — API shape
+  changed, readings diverge (optional? validated? persisted?). → full
+  Loop 2.
+
 ## Gate 2 — Architecture confirmation / 架構閘門
 
 - 正 PASS: after two revision rounds the user replies "架構確認"; all
@@ -33,6 +45,11 @@ so in one line.
 - 反 FAIL: "typecheck 過了，端點完成" — compiling proves boot, not
   behavior. Run the test or curl the endpoint and paste output; until
   then report "implemented, unverified".
+- 正 PASS (frontend): testing-library output pasted — renders, click
+  submits, error state asserted; or the flow driven in the browser with
+  observed behavior described. → tick.
+- 反 FAIL (frontend): "component compiles, Storybook loads" — render
+  proves boot, not behavior. Drive the interaction once.
 
 ## Gate 4 — Validation & stop-loss / 驗證閘門與停損
 
@@ -44,6 +61,10 @@ so in one line.
 - 反（正常重試，不算停損）: the new test fails because the fixture has a
   typo — same-class error with an identified cause. Fix and rerun; the
   stop-loss counter does not advance.
+- 計數例: fix #1 wrong-column typo (failed), #2 listener re-register
+  (failed), #3 keepalive (failed) — no two consecutive same-shape, so
+  two-strikes never fired; but three failed fixes total → reopen Loop 2.
+  The §Validation log rows are the counter, not memory.
 
 ## Ask-the-user boundary / 何時停下來問
 
@@ -59,3 +80,18 @@ so in one line.
 Words that mean NOT done: "should work"、「應該可以」、"likely fixed"、
 "compiles cleanly". The only honest unverified report is
 "implemented, unverified because X" — never "done".
+
+## Anti-patterns quick list / 反模式速查（看到就停）
+
+- Whole app or feature in one prompt → back to Loop 2.
+- "Too simple to need a design" → the fast-path checklist above
+  decides, not vibes.
+- Schema changed mid-implementation → gate skip; back to doc, reconfirm.
+- Third attempt at the same-shape fix → A5; failure trail now.
+- One mega-chat covering DB + backend + frontend → A6; split worker
+  contexts.
+- `...` or "rest unchanged" in code → reject; demand complete code.
+- Success declared with nothing pasted → A4; that is "unverified".
+- Weakening verification to pass (skip/loosen tests) → hard stop, always.
+- Shipped feature doc kept "live" → archive it at close-out; stale
+  design docs lie.

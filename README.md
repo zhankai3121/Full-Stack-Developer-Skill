@@ -31,7 +31,11 @@ runs more than one confirmed module ahead of the human.
 | 4 | Validation | on every error | append-only validation log + lessons | evidence pasted, lessons written back |
 
 Closing the loop: Loop 4 lessons append to the context artifact, so the
-next feature starts from smarter context.
+next feature starts from smarter context. After the last task, a
+**feature close-out** gates the merge: integration pass over the full
+user flow, whole-diff review, doc archived. Trivial changes (single
+file, no schema/API change, reversible) take a documented fast path
+past Loop 2.
 
 ## Iron rules
 
@@ -56,7 +60,7 @@ next feature starts from smarter context.
   writes the artifacts, asks at the gates, runs the checks, delegates to
   subagents per `references/agentic-mode.md` (commander/subagent split,
   delegation packets, report contract, escalation ladder).
-- **Manual (any chat AI):** copy templates T1–T5 from
+- **Manual (any chat AI):** copy templates T1–T6 from
   `assets/prompt-templates.md`, fill the `[...]` slots, open a fresh
   chat per phase, boot it with your artifact files.
 
@@ -75,21 +79,22 @@ Install (Claude Code):
 walks each gate with you.
 
 **Manual:** new chat + T1 (context) → save the artifact → new chat + T2
-(architecture) → iterate until you reply 「架構確認」 → one task at a
-time with T3 → on errors, T4 → when switching phase or module, boot the
-new chat with T5.
+(architecture, delta spec for existing code) → iterate until you reply
+「架構確認」 → one task at a time with T3 → on errors, T4 → switching
+phase or module, boot the new chat with T5 → after the last task, close
+out with T6.
 
 ## Repository layout
 
     fullstack-loop-engineering/
     ├── SKILL.md                    # the method: 4 loops, iron rules, anti-patterns
     ├── assets/
-    │   ├── prompt-templates.md     # T1–T5 copy-paste prompts (繁中)
+    │   ├── prompt-templates.md     # T1–T6 copy-paste prompts (繁中)
     │   └── stack-presets.md        # Chrome MV3 / FastAPI / Laravel / Next.js blocks
     └── references/
         ├── agentic-mode.md         # commander + subagents playbook
         ├── gate-examples.md        # PASS/FAIL examples per gate
-        └── execution-protocols.md  # TDD recipe, root-cause debugging, unattended variant
+        └── execution-protocols.md  # TDD, root-cause debugging, spike, verification floor, close-out, unattended
 
 ## Credits
 
@@ -139,6 +144,9 @@ MIT — see [LICENSE](LICENSE).
 | 4 | 驗證 Validation | 隨錯誤觸發 | append-only 驗證日誌+教訓 | 貼出證據、教訓回寫 |
 
 閉環:Loop 4 的教訓回寫到脈絡產物——下一個功能從更聰明的脈絡起跑。
+最後一個任務勾掉後跑**功能終章**再合併:完整使用者流程整合驗證、
+全功能 diff 審查、功能文件歸檔。瑣碎變更(單檔、不碰 schema/API、
+可逆)走文件化快速通道,跳過 Loop 2。
 
 ## 鐵律
 
@@ -157,7 +165,7 @@ MIT — see [LICENSE](LICENSE).
   在閘門停下來問、自己跑檢查,並依 `references/agentic-mode.md` 委派
   子代理(指揮官分工、交辦三要素、回報合約、升降級梯)。
 - **手動(任何聊天 AI):** 從 `assets/prompt-templates.md` 複製
-  T1–T5,填 `[...]`,每階段開新對話,用產物檔開機。
+  T1–T6,填 `[...]`,每階段開新對話,用產物檔開機。
 
 為 Opus 級模型設計:判斷力外化成 checklist、閘門正反例、固定執行
 協定——不需要頂級模型。
@@ -171,9 +179,10 @@ MIT — see [LICENSE](LICENSE).
 **Agentic:** 在專案內說「用迴圈工程開發某功能」,Claude 會先建
 `docs/loops/context.md`,然後逐閘門帶你走。
 
-**手動:** 新對話發 T1(脈絡)→ 存產物 → 新對話發 T2(架構)→
-修訂到你回「架構確認」→ 每次一個任務發 T3 → 出錯發 T4 → 換階段或
-換模組,新對話用 T5 開機交接。
+**手動:** 新對話發 T1(脈絡)→ 存產物 → 新對話發 T2(架構,
+既有程式碼走差異規格)→ 修訂到你回「架構確認」→ 每次一個任務發
+T3 → 出錯發 T4 → 換階段或換模組用 T5 開機交接 → 最後任務勾掉
+發 T6 終章。
 
 ## 檔案結構
 
