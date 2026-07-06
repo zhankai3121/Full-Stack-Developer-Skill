@@ -104,6 +104,10 @@ new chat with T5.
   `agent-orchestration` skills when installed; runs standalone without
   them.
 
+## License
+
+MIT — see [LICENSE](LICENSE).
+
 ---
 
 # 繁體中文版
@@ -187,3 +191,7 @@ FastAPI、Laravel、Next.js);`references/` 放指揮官手冊、閘門正反例�
   append-only 嘗試帳本、無人值守量化閘變體。僅改寫概念,未抄文字。
 - 可與作者的 `agent-foundations`、`agent-orchestration` skill 組合
   使用;單獨使用亦可。
+
+## 授權
+
+MIT——見 [LICENSE](LICENSE)。
